@@ -50,9 +50,7 @@ def xs_weights(C, L, n):
     ages = pd.DataFrame({s: np.arange(len(C)) for s in UNIVERSE}, index=C.index)
     elig = C.notna() & C.shift(L).notna() & C.shift(-1).notna() & (ages >= MIN_HIST_D)
     rl = r_l.where(elig)
-    W = pd.DataFrame(0.0, index=C.index, columns=UNIVERSE)
-    arr = rl.to_numpy()
-    Wn = W.to_numpy()
+    Wn = np.zeros((len(C), len(UNIVERSE)), dtype=float)
     cols = {s: i for i, s in enumerate(UNIVERSE)}
     for t in range(len(C)):
         row = rl.iloc[t].dropna()
