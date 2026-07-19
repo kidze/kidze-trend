@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm, skew, kurtosis
 
-RAW = r"C:\kidze-carry\data\raw"
+RAW = r"C:\kidze-trend\data\raw"
 V1 = r"C:\kidze-trend\v1"
 UNIVERSE = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT",
             "BNBUSDT", "AVAXUSDT", "LINKUSDT", "LTCUSDT", "DOTUSDT", "NEARUSDT"]
