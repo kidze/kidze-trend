@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 data/
+live/state/
+live/logs/
+live/.env
