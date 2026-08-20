@@ -93,3 +93,28 @@ def ensemble_targets(closes, asof=None, cells=None):
     gross = sum(abs(v) for v in tgt.values())
     return tgt, {"date": str(Cff.index[asof_i].date()), "cells_on": n_on, "cells_total": k,
                  "gross": round(gross, 4), "n_positions": len(tgt)}
+
+
+def gate_detail(closes, cells=None):
+    """Per-SMA-window gate reading at the last row (same shift-1 math as gate_on) — for
+    state/dashboard display. Returns {sma: {"mm": float|None, "on": bool, "cells": int}}."""
+    cells = cells or CFG.TOP20
+    Cff = closes.ffill()
+    asof_i = len(Cff) - 1
+    counts = {}
+    for (_, _, sma) in cells:
+        counts[sma] = counts.get(sma, 0) + 1
+    out = {}
+    for sma in sorted(counts):
+        j = asof_i - 1
+        if j - sma + 1 < 0:
+            out[sma] = {"mm": None, "on": False, "cells": counts[sma]}
+            continue
+        btc = Cff["BTCUSDT"].iloc[j - sma + 1: j + 1]
+        if btc.isna().any() or len(btc) < sma:
+            out[sma] = {"mm": None, "on": False, "cells": counts[sma]}
+            continue
+        mm = float(Cff["BTCUSDT"].iloc[j] / btc.mean())
+        out[sma] = {"mm": round(mm, 4), "on": bool(np.isfinite(mm) and mm >= 1.0),
+                    "cells": counts[sma]}
+    return out
