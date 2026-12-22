@@ -1,5 +1,8 @@
 # kidze-trend LIVE — Architecture & Runbook (shadow deployed 2026-08-21)
 
+> **Retired on 22 December 2026.** The scheduled job and the dashboard service described here have been removed; this
+> runbook is kept as a record.
+
 **Strategy:** top-20 warrior ensemble (equal-weight average of 20 fixed (L,n,SMA) cells, each with
 its own hard BTC>SMA gate), 12 majors, dollar-neutral, daily rebalance after 00:00 UTC close.
 **Isolation:** completely independent of kidze-td — own repo, own state (`live/state/`), own logs,

@@ -1,15 +1,21 @@
 # kidze-trend — Regime-Gated Cross-Sectional Momentum (crypto perps)
 
-**Status (2026-08-21): PAPER SHADOW DEPLOYED (owner greenlit deploy prep 2026-08-21 — "the bull
-run is here"). REAL money still gated on the owner's explicit GO after the shadow phase.**
-Shadow book: TREND_MODE=PAPER in `live/.env`, $5,000 paper, daily engine task 07:05/13:05 ICT,
-dashboard http://127.0.0.1:8788 (NSSM `kidze-trend-dashboard`). v5 fresh-data revalidation
-PASSED all acceptance gates (`v5/reports/summary.md`) — including FULL funding history for the
-first time (v1–v4 unknowingly charged funding on only the last ~5.5 months; Binance's fundingRate
-endpoint ignores startTime=0 — fixed in `scripts/update_data.py`). Exit criteria for the shadow
-phase (owner): 1–2 round-trip trades closed cleanly, or a few days to a week of clean daily runs.
-This README is the orientation doc for any future AI/human. Read this, then
-`live/docs/ARCHITECTURE.md` and the latest `v<N>/reports/`.
+> **Status: retired on 22 December 2026. It was only ever traded on paper, never with real money.**
+>
+> The paper book ran from 19 August to 21 December 2026. $5,000 of play money became $4,730.96 (-5.4%; deepest
+> drawdown -10.0%). It held positions on 86 of its 125 days and stayed in cash from 13 November on, because Bitcoin was
+> below every moving average the strategy watches. The backtest shows about 20% a year over five years, most of it
+> earned in 2023 and 2024 (`v5/reports/summary.md`). We decided in October 2026 that this was not worth trading with
+> real money.
+>
+> The daily job and the dashboard are removed. The price and funding data is not in this repository;
+> `scripts/download_wide.py` and `scripts/update_data.py` fetch it from Binance's free public API. The code expects to
+> live in `C:\kidze-trend`.
+
+Everything below is the working documentation as it stood in August 2026, kept as a record. The best starting points are
+`live/docs/ARCHITECTURE.md` and the latest `v<N>/reports/`. One lesson worth keeping: v1-v4 charged funding on only the
+last ~5.5 months without anyone noticing, because Binance's fundingRate endpoint ignores `startTime=0`. That was fixed in
+`scripts/update_data.py`, and v5 repeats the test with the full funding history.
 
 ---
 
